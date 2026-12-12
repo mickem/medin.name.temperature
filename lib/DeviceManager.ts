@@ -68,14 +68,12 @@ export class DeviceManager {
   }
 
   /**
-   * homey-api v3 no longer provides device.zoneName, so resolve it from the known zones.
+   * homey-api v3 no longer provides device.zoneName (it is a read-only, deprecated getter),
+   * so resolve the name from the known zones instead.
    */
-  private withZoneName(device: IDeviceType): IDeviceType {
-    if (!device.zoneName) {
-      const zone = this.zones.getZoneById(device.zone);
-      (device as any).zoneName = zone ? zone.getName() : 'unknown';
-    }
-    return device;
+  private getZoneName(zoneId: string): string {
+    const zone = this.zones.getZoneById(zoneId);
+    return zone ? zone.getName() : 'unknown';
   }
 
   private setupDeviceSubscription() {
@@ -109,7 +107,7 @@ export class DeviceManager {
         return;
       }
       if (d && d.getZoneId() !== device.zone) {
-        await this.zones.moveDevice(d, d.getZoneId(), device.zone, this.withZoneName(device).zoneName);
+        await this.zones.moveDevice(d, d.getZoneId(), device.zone, this.getZoneName(device.zone));
       }
       if (d.name !== device.name) {
         d.setName(device.name);
@@ -177,9 +175,14 @@ export class DeviceManager {
         debug(`Ignoring my own thermometer: ${allDevices[id].name}`);
         continue;
       }
-      const device = await this.waitForDevice(allDevices[id], 12);
-      if (device) {
-        await this.addDevice(device as IDeviceType);
+      try {
+        const device = await this.waitForDevice(allDevices[id], 12);
+        if (device) {
+          await this.addDevice(device as IDeviceType);
+        }
+      } catch (err) {
+        // One misbehaving device must not stop the app from starting.
+        error(`Failed to add device ${allDevices[id].name}: ${err}`);
       }
     }
     return true;
@@ -201,7 +204,7 @@ export class DeviceManager {
   }
 
   private async addDevice(device: IDeviceType) {
-    const t = await this.zones.addDevice(this.withZoneName(device));
+    const t = await this.zones.addDevice(device, this.getZoneName(device.zone));
     if (isThermometer(device)) {
       device.makeCapabilityInstance('measure_temperature', async (temperature: any) => {
         await t.update_temperature(temperature);

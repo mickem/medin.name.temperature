@@ -29,7 +29,6 @@ export function makeDevice(
     name,
     ready: true,
     zone: zoneId,
-    zoneName,
     makeCapabilityInstance(capabilityId: string, listener: any) {},
   };
 }
@@ -146,7 +145,6 @@ export function makeDeviceEx(id, name, zoneId, zoneName, temp, battery = 80): ID
     name,
     ready: true,
     zone: zoneId,
-    zoneName,
     makeCapabilityInstance(capabilityId: string, listener: any) {},
   };
 }

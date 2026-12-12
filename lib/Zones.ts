@@ -85,8 +85,8 @@ export class Zones {
     }
   }
 
-  public async addDevice(device: IDeviceType): Promise<Thermometer> {
-    const zone = this.addZone(device.zone, device.zoneName, 'unknown');
+  public async addDevice(device: IDeviceType, zoneName: string = 'unknown'): Promise<Thermometer> {
+    const zone = this.addZone(device.zone, zoneName, 'unknown');
     return await zone.addDevice(device);
   }
 

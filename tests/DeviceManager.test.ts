@@ -10,7 +10,9 @@ describe('can setup subscriptions', () => {
   zones.removeDeviceById = jest.fn();
   zones.addZone = jest.fn();
   zones.addDevice = jest.fn();
-  zones.getZoneById = jest.fn();
+  zones.getZoneById = jest
+    .fn()
+    .mockImplementation((id) => (id in zonesObj ? { getName: () => zonesObj[id].name } : undefined));
   zones.removeZone = jest.fn();
   const zonesObj = {
     z1: { id: 'z1', name: 'Zone 1', icon: 'icon' },
@@ -47,8 +49,8 @@ describe('can setup subscriptions', () => {
   });
   test('can add initial devices', async () => {
     expect(zones.addDevice).toBeCalledTimes(4);
-    expect(zones.addDevice).toHaveBeenNthCalledWith(1, mock.devices.getDevice({ id: 'd1' }));
-    expect(zones.addDevice).toHaveBeenNthCalledWith(4, mock.devices.getDevice({ id: 'd4' }));
+    expect(zones.addDevice).toHaveBeenNthCalledWith(1, mock.devices.getDevice({ id: 'd1' }), 'Zone 1');
+    expect(zones.addDevice).toHaveBeenNthCalledWith(4, mock.devices.getDevice({ id: 'd4' }), 'Zone 3');
   });
 
   test('own virtual devices should be ignored', async () => {
@@ -63,7 +65,16 @@ describe('can setup subscriptions', () => {
     (zones.addDevice as jest.Mock).mockReset();
     devices['d5'] = makeDeviceEx('d5', 'device 5', 'z3', 'zone 1', 33);
     await (mock.devices as any).fire('device.create', devices['d5']);
-    expect(zones.addDevice).toBeCalledWith(devices['d5']);
+    expect(zones.addDevice).toBeCalledWith(devices['d5'], 'Zone 3');
+  });
+  test('devices with a read-only zoneName (homey-api v3) can be added', async () => {
+    (zones.addDevice as jest.Mock).mockReset();
+    const device = makeDeviceEx('d7', 'device 7', 'z1', 'ignored', 20);
+    Object.defineProperty(device, 'zoneName', { get: () => undefined });
+    devices['d7'] = device;
+    await (mock.devices as any).fire('device.create', device);
+    expect(zones.addDevice).toBeCalledWith(device, 'Zone 1');
+    delete devices['d7'];
   });
   test('non thermometers should be ignored', async () => {
     (zones.addDevice as jest.Mock).mockReset();
@@ -87,7 +98,7 @@ describe('can setup subscriptions', () => {
     devices['d5'].zone = 'z1';
     (zones.findDevice as jest.Mock).mockReturnValue({ getZoneId: () => 'z3' });
     await (mock.devices as any).fire('device.update', devices['d5']);
-    expect(zones.moveDevice).toBeCalledWith(expect.anything(), 'z3', 'z1', 'zone 1');
+    expect(zones.moveDevice).toBeCalledWith(expect.anything(), 'z3', 'z1', 'Zone 1');
   });
   test('update of non thermometers should be ignored', async () => {
     (zones.findDevice as jest.Mock).mockReset();

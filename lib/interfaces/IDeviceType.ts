@@ -11,8 +11,6 @@ export interface IDeviceType {
   name: string;
   ready: boolean;
   zone: string;
-  /** Not provided by homey-api v3; filled in by DeviceManager from the zone list. */
-  zoneName?: string;
   iconObj: {
     id: string;
     url: string;
