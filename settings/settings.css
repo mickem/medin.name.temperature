@@ -8,18 +8,22 @@
   margin-bottom: 1em;
 }
 .tab {
+  /* Not a <button>: Homey's stylesheet restyles buttons and hid the selected tab. */
   flex: 1;
+  display: block;
+  text-align: center;
   padding: 0.6em;
-  border: none;
-  background: none;
   color: inherit;
-  border-bottom: 2px solid transparent;
-  font: inherit;
+  opacity: 0.6;
+  border-bottom: 3px solid transparent;
   cursor: pointer;
+  user-select: none;
 }
 .tab.active {
-  border-bottom-color: var(--homey-color-highlight, #00c139);
+  opacity: 1;
   font-weight: bold;
+  color: #00c139;
+  border-bottom-color: #00c139;
 }
 
 .hints {
