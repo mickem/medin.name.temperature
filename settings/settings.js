@@ -186,7 +186,8 @@
     return `<div class="toggle-group">${options
       .map(
         (o) =>
-          `<button class="toggle${o.value === active ? ' active' : ''}" data-${kind}="${esc(id)}" data-value="${o.value}">${o.label}</button>`,
+          // Not a <button>: Homey's stylesheet restyles buttons and hid the active state.
+          `<span role="button" tabindex="0" aria-pressed="${o.value === active}" class="toggle${o.value === active ? ' active' : ''}" data-${kind}="${esc(id)}" data-value="${o.value}">${o.value === active ? '&#10003; ' : ''}${o.label}</span>`,
       )
       .join('')}</div>`;
   }

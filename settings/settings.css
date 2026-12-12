@@ -48,13 +48,12 @@
   gap: 0.5em;
   margin: 0.2em 0;
 }
-/* Names may shrink (with ellipsis); values never wrap. */
+/* Names take the free space and wrap if needed; values never wrap. */
 .row > .name,
 .row > span {
+  flex: 1 1 auto;
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  overflow-wrap: anywhere;
 }
 .row > small {
   flex: none;
@@ -90,33 +89,29 @@
 
 .toggle-group {
   display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3em;
   margin-top: 0.3em;
 }
 .toggle {
-  /* Explicit colours: Homey's (dark mode) styles would otherwise make the text invisible. */
-  border: 1px solid #888;
+  display: inline-block;
+  border: 1px solid #999;
+  border-radius: 4px;
   background: transparent;
   color: inherit;
+  opacity: 0.7;
   padding: 0.3em 0.7em;
-  font: inherit;
   font-size: 0.9em;
   line-height: 1.4;
   white-space: nowrap;
   cursor: pointer;
-}
-.toggle + .toggle {
-  border-left: none;
-}
-.toggle:first-child {
-  border-radius: 4px 0 0 4px;
-}
-.toggle:last-child {
-  border-radius: 0 4px 4px 0;
+  user-select: none;
 }
 .toggle.active {
-  background: var(--homey-color-highlight, #00c139);
-  border-color: var(--homey-color-highlight, #00c139);
+  background: #00c139;
+  border-color: #00c139;
   color: #fff;
+  opacity: 1;
   font-weight: bold;
 }
 
