@@ -206,7 +206,7 @@
         const icon = zone.icon && zone.icon !== 'unknown' ? `${zone.icon}.svg` : 'default.svg';
         let html = `<li class="item">
           <div class="row">
-            <strong class="clickable" data-zone-details="${esc(zone.id)}"><img class="icon" src="${esc(icon)}" />${esc(zone.name)}</strong>
+            <strong class="name clickable" data-zone-details="${esc(zone.id)}"><img class="icon zone-icon" src="${esc(icon)}" />${esc(zone.name)}</strong>
             ${
               !disabled && temp.active
                 ? `<small><b>${fmt(temp.currentAvg)}${unit}</b> (<img class="tiny-icon" src="calendar-day-solid.svg" /> ${fmt(temp.periodAvg)})</small>`
@@ -293,7 +293,7 @@
             <span class="battery ${batteryClass(device.battery)}">${typeof device.battery === 'number' ? device.battery : '-'}</span>
           </div>
           <div class="device-body">
-            <div class="row"><strong>${esc(device.name)}</strong>${disabled ? '' : `<small><b>${first}</b></small>`}</div>
+            <div class="row"><strong class="name">${esc(device.name)}</strong>${disabled ? '' : `<small><b>${first}</b></small>`}</div>
             <div class="row"><span>${esc(device.zoneName)}</span>${disabled ? '' : `<small><b>${second}</b></small>`}</div>
             ${toggleGroup(
               'device-mode',
@@ -347,6 +347,19 @@
   }
 
   function bindEvents() {
+    // Homey has more zone icons than this app ships; fall back to the default icon for unknown ones.
+    // (Error events do not bubble, so listen in the capture phase.)
+    document.addEventListener(
+      'error',
+      (event) => {
+        const img = event.target;
+        if (img && img.classList && img.classList.contains('zone-icon') && !img.src.endsWith('/default.svg')) {
+          img.src = 'default.svg';
+        }
+      },
+      true,
+    );
+
     document.querySelectorAll('.tab').forEach((el) => el.addEventListener('click', () => showTab(el.dataset.tab)));
 
     document.body.addEventListener(

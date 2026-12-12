@@ -12,6 +12,7 @@
   padding: 0.6em;
   border: none;
   background: none;
+  color: inherit;
   border-bottom: 2px solid transparent;
   font: inherit;
   cursor: pointer;
@@ -47,6 +48,18 @@
   gap: 0.5em;
   margin: 0.2em 0;
 }
+/* Names may shrink (with ellipsis); values never wrap. */
+.row > .name,
+.row > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.row > small {
+  flex: none;
+  white-space: nowrap;
+}
 .details {
   margin-top: 0.5em;
   padding-left: 0.5em;
@@ -80,10 +93,15 @@
   margin-top: 0.3em;
 }
 .toggle {
+  /* Explicit colours: Homey's (dark mode) styles would otherwise make the text invisible. */
   border: 1px solid #888;
-  background: #fff;
+  background: transparent;
+  color: inherit;
   padding: 0.3em 0.7em;
   font: inherit;
+  font-size: 0.9em;
+  line-height: 1.4;
+  white-space: nowrap;
   cursor: pointer;
 }
 .toggle + .toggle {
@@ -96,8 +114,10 @@
   border-radius: 0 4px 4px 0;
 }
 .toggle.active {
-  background: #666;
+  background: var(--homey-color-highlight, #00c139);
+  border-color: var(--homey-color-highlight, #00c139);
   color: #fff;
+  font-weight: bold;
 }
 
 .device {
