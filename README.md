@@ -69,45 +69,50 @@ Layout:
 * `locales/` – translations (managed through POEditor)
 * `tests/` – jest unit tests
 
-[pp-donate-link]
+### Deploying to your own Homey
 
-## Changelog
+To try a build on your Homey without publishing it:
 
-### Version 1.0
-* Application released
-
-### Verison 1.1
-* Internationalization
-* Virtual thermometers
-
-
-## Help out
-
-### Translations
-
-The project translations are managed at https://poeditor.com/join/project/frV5jaW4lg
-You can add languages and help out with translations there.
-
-### Building the project
-
-This project is unlike most other Homey application in that is written in typescript and thus requires compilation.
-Due to how athom has designed Homey application this is a bit akward, in essence the "application" has to reside in the root folder.
-So we have to plave the source code elsewhere, in this case it is located in the [projects folder](./project).
-To build it you need [node installed](https://nodejs.org/en/download/).
-Then you can run:
 ```
-cd project
-npm install
-npm run build
+homey login         # once, with your Athom account
+homey app run       # runs the app with live logs; it is removed again when you stop it (Ctrl+C)
+homey app install   # installs it permanently instead
 ```
 
-Then to ru nthe application on your homey you:
-```
-cd ..
-homey app run
-```
-Please note that building the application is don from *project* folder  and running the application is done from *root* folder.
-A lot of the file sare "the same" but not quite so it has to be in these folder or it wont work.
+`homey app run --remote` runs the app on the Homey itself instead of streaming from your computer, which is closer to how it will behave once installed.
+
+### Releasing a new version
+
+Publishing requires the Athom account that owns the `name.medin.temperatures` app ID.
+
+1. **Test it** on your own Homey with `homey app run` (see above).
+2. **Bump the version and write the changelog entry:**
+   ```
+   homey app version patch    # or minor / major
+   ```
+   This updates the version in `.homeycompose/app.json` and `app.json`, and asks for a changelog message which it adds to `.homeychangelog.json` (shown to users in the App Store). You can also pass it directly, with translations: `--changelog.en "Fixed X" --changelog.sv "Fixade X"`.
+   Make sure `version` in `package.json` matches, then commit. (`--commit` makes the CLI create the commit and a version tag for you, in which case you can skip step 6.)
+3. **Check it:**
+   ```
+   npm test
+   npm run lint
+   homey app validate --level publish
+   ```
+4. **Upload the build:**
+   ```
+   homey app publish
+   ```
+   This uploads a new build as a draft; nothing is released yet.
+5. **Release it** from the [Homey Developer Tools](https://tools.developer.homey.app):
+   * **Test** – release the build to a test channel and share the test link with a few users. No review needed.
+   * **Live** – submit the build for certification. When Athom has approved it, publish it to the App Store.
+
+   Because the app uses the `homey:manager:api` permission, certification gets a more thorough review and may take longer than usual.
+6. **Tag the release** so the source for each store version is easy to find:
+   ```
+   git tag v<version>
+   git push --tags
+   ```
 
 [pp-donate-link]: https://www.paypal.me/michaelmedin
 [pp-donate-image]: https://www.paypalobjects.com/webstatic/en_US/i/btn/png/btn_donate_92x26.png
