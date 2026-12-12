@@ -1,0 +1,36 @@
+{
+  "id": "MinHumidityChanged",
+  "title": {
+    "en": "The minimum humidity for a zone changed"
+  },
+  "tokens": [
+    {
+      "example": {
+        "en": "Kitchen"
+      },
+      "name": "zone",
+      "title": {
+        "en": "Zone"
+      },
+      "type": "string"
+    },
+    {
+      "example": {
+        "en": "Wall thermometer"
+      },
+      "name": "sensor",
+      "title": {
+        "en": "Hygrometer"
+      },
+      "type": "string"
+    },
+    {
+      "example": 14.5,
+      "name": "humidity",
+      "title": {
+        "en": "minimum humidity"
+      },
+      "type": "number"
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "name.medin.temperatures",
+  "version": "1.3.1",
+  "compatibility": ">=5.0.0",
+  "sdk": 3,
+  "platforms": [
+    "local"
+  ],
+  "name": {
+    "en": "Temperature manager"
+  },
+  "description": {
+    "en": "Temperature manager"
+  },
+  "category": [
+    "climate",
+    "tools"
+  ],
+  "permissions": [
+    "homey:manager:api"
+  ],
+  "brandColor": "#e8590c",
+  "images": {
+    "small": "/assets/images/small.png",
+    "large": "/assets/images/large.png"
+  },
+  "author": {
+    "name": "Michael Medin",
+    "email": "michael@medin.name"
+  },
+  "contributing": {
+    "donate": {
+      "paypal": {
+        "username": "michaelmedin"
+      }
+    }
+  },
+  "bugs": {
+    "url": "https://github.com/mickem/medin.name.temperature/issues"
+  },
+  "source": "https://github.com/mickem/medin.name.temperature",
+  "tags": {
+    "en": [
+      "Home",
+      "Temperature",
+      "Alert",
+      "System",
+      "Tools"
+    ]
+  },
+  "api": {
+    "getDevices": {
+      "method": "GET",
+      "path": "/devices"
+    },
+    "getZones": {
+      "method": "GET",
+      "path": "/zones"
+    },
+    "getLogs": {
+      "method": "GET",
+      "path": "/logs"
+    }
+  }
+}

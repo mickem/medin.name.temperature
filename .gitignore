@@ -1,2 +1,4 @@
-project/node_modules
-project/coverage
+node_modules/
+.homeybuild/
+coverage/
+env.json

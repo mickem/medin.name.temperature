@@ -1,2 +1,5 @@
-﻿*project*
-
+tests/
+design/
+coverage/
+jest.config.js
+*.md

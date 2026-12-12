@@ -1,0 +1,64 @@
+{
+  "args": [
+    {
+      "name": "type",
+      "title": {
+        "en": "the type of bound to set",
+        "da": "typen bundet, der skal indstilles",
+        "de": "die Art der zu setzenden Bindung",
+        "es": "el tipo de límite para establecer",
+        "fr": "le type de lié à définir",
+        "it": "il tipo di limite da impostare",
+        "nl": "het type limiet om in te stellen",
+        "no": "slags grense å sette",
+        "sv": "typ av gräns att sätta"
+      },
+      "type": "dropdown",
+      "values": [
+        {
+          "id": "min",
+          "label": {
+            "en": "Minimum"
+          }
+        },
+        {
+          "id": "max",
+          "label": {
+            "en": "Maximum"
+          }
+        }
+      ]
+    },
+    {
+      "name": "temperature",
+      "title": {
+        "en": "temperature",
+        "da": "temperatur",
+        "de": "Temperatur",
+        "es": "temperatura",
+        "fr": "Température",
+        "it": "temperatura",
+        "nl": "temperatuur",
+        "no": "temperaturen",
+        "sv": "temperatur"
+      },
+      "type": "number"
+    }
+  ],
+  "id": "SetTemperatureBounds",
+  "title": {
+    "en": "Set the maximum or minimum temperature bounds",
+    "da": "Indstil maksimums- eller minimumstemperaturgrænser",
+    "de": "Stellen Sie die maximalen oder minimalen Temperaturgrenzen ein",
+    "es": "Establecer los límites de temperatura máxima o mínima",
+    "fr": "Définissez les limites de température maximale ou minimale",
+    "it": "Impostare i limiti di temperatura massima o minima",
+    "nl": "Stel de maximale of minimale temperatuurgrenzen in",
+    "no": "Sett grenser for temperatur",
+    "sv": "Set gränser för temperatur"
+  },
+  "titleFormatted": {
+    "en": "Set the [[type]] temperature bound to [[temperature]]",
+    "sv": "Sätt [[type]] temperaturgräns till [[temperature]]"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "id": "MinTemperatureChanged",
+  "title": {
+    "en": "The minimum temperature for a zone changed",
+    "da": "Minimumstemperaturen for en zone ændret",
+    "de": "Die Mindesttemperatur für eine Zone wurde geändert",
+    "es": "La temperatura mínima para una zona cambió",
+    "fr": "La température minimale d'une zone a changé",
+    "it": "La temperatura minima per una zona è cambiata",
+    "nl": "De minimum temperatuur voor een zone is gewijzigd",
+    "no": "Minimumstemperatur har endret seg",
+    "sv": "Minsta temperatur har ändrats"
+  },
+  "tokens": [
+    {
+      "example": {
+        "en": "Kitchen",
+        "da": "Køkken",
+        "de": "Küche",
+        "es": "Cocina",
+        "fr": "Cuisine",
+        "it": "Cucina",
+        "nl": "Keuken",
+        "no": "kjøkken",
+        "sv": "Köket"
+      },
+      "name": "zone",
+      "title": {
+        "en": "Zone",
+        "da": "Zone",
+        "de": "Zone",
+        "es": "zona",
+        "fr": "zone",
+        "it": "zona",
+        "nl": "zone",
+        "no": "zopn",
+        "sv": "Zon"
+      },
+      "type": "string"
+    },
+    {
+      "example": {
+        "en": "Wall thermometer",
+        "da": "Vægtermometer",
+        "de": "Wandthermometer",
+        "es": "Termómetro de pared",
+        "fr": "Thermomètre mural",
+        "it": "Termometro da parete",
+        "nl": "Wandthermometer",
+        "no": "Wall termometer",
+        "sv": "Vägg termometer"
+      },
+      "name": "sensor",
+      "title": {
+        "en": "Thermometer",
+        "da": "Temperatur",
+        "de": "Thermometer",
+        "es": "Termómetro",
+        "fr": "Thermomètre",
+        "it": "Termometro",
+        "nl": "Thermometer",
+        "no": "temperaturen",
+        "sv": "Termometer"
+      },
+      "type": "string"
+    },
+    {
+      "example": 14.5,
+      "name": "temperature",
+      "title": {
+        "en": "minimum temperature",
+        "da": "minimumstemperatur",
+        "de": "Mindesttemperatur",
+        "es": "temperatura mínima",
+        "fr": "température minimale",
+        "it": "temperatura minima",
+        "nl": "minimum temperatuur",
+        "no": "minimumstemperatur",
+        "sv": "minimum temperatur"
+      },
+      "type": "number"
+    }
+  ]
+}

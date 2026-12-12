@@ -1,0 +1,58 @@
+{
+  "id": "TooCold",
+  "title": {
+    "en": "The temperature is too cold",
+    "da": "Temperaturen er for kold",
+    "de": "Die Temperatur ist zu kalt",
+    "es": "La temperatura es muy fría.",
+    "fr": "La température est trop froide",
+    "it": "La temperatura è troppo fredda",
+    "nl": "De temperatuur is te koud",
+    "no": "Det er for kaldt",
+    "sv": "Det är för kallt"
+  },
+  "tokens": [
+    {
+      "example": {
+        "en": "Kitchen",
+        "da": "Køkken",
+        "de": "Küche",
+        "es": "Cocina",
+        "fr": "Cuisine",
+        "it": "Cucina",
+        "nl": "Keuken",
+        "no": "kjøkken",
+        "sv": "Köket"
+      },
+      "name": "zone",
+      "title": {
+        "en": "Zone",
+        "da": "Zone",
+        "de": "Zone",
+        "es": "zona",
+        "fr": "zone",
+        "it": "zona",
+        "nl": "zone",
+        "no": "sonen",
+        "sv": "Zon"
+      },
+      "type": "string"
+    },
+    {
+      "example": 14.5,
+      "name": "temperature",
+      "title": {
+        "en": "Temperatur",
+        "da": "Temperatur",
+        "de": "Temperatur",
+        "es": "temperatura",
+        "fr": "Température",
+        "it": "temperatura",
+        "nl": "temperatuur",
+        "no": "temperaturen",
+        "sv": "Temperatur"
+      },
+      "type": "number"
+    }
+  ]
+}

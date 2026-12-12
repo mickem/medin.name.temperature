@@ -1,0 +1,26 @@
+{
+  "id": "TooDry",
+  "title": {
+    "en": "The humidity is too dry"
+  },
+  "tokens": [
+    {
+      "example": {
+        "en": "Kitchen"
+      },
+      "name": "zone",
+      "title": {
+        "en": "Zone"
+      },
+      "type": "string"
+    },
+    {
+      "example": 14.5,
+      "name": "humidity",
+      "title": {
+        "en": "Humidity"
+      },
+      "type": "number"
+    }
+  ]
+}

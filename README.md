@@ -46,6 +46,50 @@ You can add languages and help out with translations there.
 
 ### Building the project
 
+This is a standard [Homey SDK3](https://apps.developer.homey.app/) app written in TypeScript.
+The Homey CLI compiles it automatically (into `.homeybuild/`) when you run or publish it.
+
+You need [Node.js](https://nodejs.org/en/download/) and the Homey CLI (`npm install -g homey`). Then:
+
+```
+npm install
+npm test            # run the unit tests
+npm run lint        # type-check
+homey app run       # build and run on your Homey
+homey app validate --level publish
+```
+
+Layout:
+
+* `.homeycompose/` – app manifest and flow cards (`homey` generates `app.json` from these, do not edit `app.json` by hand)
+* `app.ts`, `api.ts` – app entry point and the web API used by the settings page
+* `lib/` – the temperature manager itself
+* `drivers/` – the virtual zone thermometers
+* `settings/` – the settings page (plain HTML/JS)
+* `locales/` – translations (managed through POEditor)
+* `tests/` – jest unit tests
+
+[pp-donate-link]
+
+## Changelog
+
+### Version 1.0
+* Application released
+
+### Verison 1.1
+* Internationalization
+* Virtual thermometers
+
+
+## Help out
+
+### Translations
+
+The project translations are managed at https://poeditor.com/join/project/frV5jaW4lg
+You can add languages and help out with translations there.
+
+### Building the project
+
 This project is unlike most other Homey application in that is written in typescript and thus requires compilation.
 Due to how athom has designed Homey application this is a bit akward, in essence the "application" has to reside in the root folder.
 So we have to plave the source code elsewhere, in this case it is located in the [projects folder](./project).
