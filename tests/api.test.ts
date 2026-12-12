@@ -97,6 +97,21 @@ describe('Test API', () => {
     });
   });
 
+  describe('GET /devices value formatting', () => {
+    const curApi = endpoint('getDevices');
+    test('zero readings are shown as numbers and missing ones as "?"', async () => {
+      const t = makeTherm('a', 'a', 'z', 'z', 0);
+      t.humidity = 45;
+      t.battery = undefined;
+      const noTemp = makeTherm('b', 'b', 'z', 'z', undefined);
+      noTemp.temp = undefined;
+      instance.getDevices = jest.fn().mockReturnValue([t, noTemp]);
+      const [data, other] = await curApi.fn();
+      expect([data.temperature, data.humidity, data.battery]).toEqual([0, 45, '?']);
+      expect(other.temperature).toEqual('?');
+    });
+  });
+
   describe('GET /zones', () => {
     const curApi = endpoint('getZones');
     test('Ensure API exists', () => {

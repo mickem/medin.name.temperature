@@ -4,9 +4,12 @@
     "module": "commonjs",
     "moduleResolution": "node",
     "noEmit": true,
+    "allowJs": true,
+    "checkJs": false,
     "types": ["jest", "node"],
-    "resolveJsonModule": true
+    "resolveJsonModule": true,
+    "lib": ["es2021", "dom"]
   },
-  "include": ["**/*.ts", "../lib/**/*.ts", "../api.ts"],
+  "include": ["**/*.ts", "../lib/**/*.ts", "../api.ts", "../app.ts", "../drivers/**/*.ts", "../settings/*.js"],
   "exclude": []
 }

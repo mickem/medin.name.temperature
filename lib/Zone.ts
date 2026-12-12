@@ -51,7 +51,7 @@ export class Zone {
     this.temperature.on('currentMax', async (sensor, temperature) => {
       debug(`Maximum temperature of zone ${this.name} was updated to ${temperature}`);
       await this.triggers.MaxTemperatureChanged({
-        sensor: name === undefined ? 'unknown' : sensor,
+        sensor,
         temperature,
         zone: this.name,
       });
@@ -59,7 +59,7 @@ export class Zone {
     this.temperature.on('currentMin', async (sensor, temperature) => {
       debug(`Minimum temperature of zone ${this.name} was updated to ${temperature}`);
       await this.triggers.MinTemperatureChanged({
-        sensor: name === undefined ? 'unknown' : sensor,
+        sensor,
         temperature,
         zone: this.name,
       });
@@ -86,7 +86,7 @@ export class Zone {
       debug(`Maximum humidity of zone ${this.name} was updated to ${humidity}`);
       await this.triggers.MaxHumidityChanged({
         humidity,
-        sensor: name === undefined ? 'unknown' : sensor,
+        sensor,
         zone: this.name,
       });
     });
@@ -94,7 +94,7 @@ export class Zone {
       debug(`Minimum humidity of zone ${this.name} was updated to ${humidity}`);
       await this.triggers.MinHumidityChanged({
         humidity,
-        sensor: name === undefined ? 'unknown' : sensor,
+        sensor,
         zone: this.name,
       });
     });
@@ -173,7 +173,7 @@ export class Zone {
     log(`Adding device: ${thermometer.name} to zone ${this.name}`);
     thermometer.setZone(this);
     this.devices.push(thermometer);
-    if (thermometer.hasTemp()) {
+    if (thermometer.hasTemp() || thermometer.hasHumidity()) {
       await this.onDeviceUpdated(thermometer);
     }
     return thermometer;
@@ -219,6 +219,7 @@ export class Zone {
   public resetMaxMin() {
     log(`Resetting daily averages for ${this.name}`);
     this.temperature.resetPeriod();
+    this.humidity.resetPeriod();
   }
 
   @Catch()

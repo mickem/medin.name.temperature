@@ -53,6 +53,13 @@ describe('JobManager', () => {
     expect(listener.onResetMaxMin).toBeCalled();
     expect(homey.setTimeout).toBeCalledTimes(2);
   });
+  test('a missing setting counts as never', async () => {
+    await jm.onSettingsUpdated('7:22');
+    (homey.clearTimeout as jest.Mock).mockClear();
+    await jm.onSettingsUpdated(undefined);
+    expect(homey.clearTimeout).toBeCalled();
+    await jm.onSettingsUpdated('7:22');
+  });
   test('disabling clears the timer', async () => {
     await jm.onSettingsUpdated('never');
     expect(homey.clearTimeout).toBeCalled();

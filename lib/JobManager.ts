@@ -18,7 +18,7 @@ export function msUntilNext(hour: number, minute: number, timeZone: string, now:
     second: 'numeric',
     timeZone,
   }).formatToParts(now);
-  const get = (type: string) => Number(parts.find((p) => p.type === type)?.value ?? 0);
+  const get = (type: string) => Number(parts.find((p) => p.type === type).value);
   const nowSeconds = get('hour') * 3600 + get('minute') * 60 + get('second');
   let diff = hour * 3600 + minute * 60 - nowSeconds;
   if (diff <= 0) {

@@ -1,32 +1,15 @@
-export function Catch(swallow = false): any {
+/**
+ * Decorator for async methods: logs a rejected promise with the method name, then rethrows it.
+ */
+export function Catch(): any {
   return (target: any, propertyKey: string, descriptor: PropertyDescriptor) => {
     const originalMethod = descriptor.value;
-
     descriptor.value = function (...args: any[]) {
-      try {
-        const result = originalMethod.apply(this, args);
-
-        // check if method is asynchronous
-        if (result && typeof result.then === 'function' && typeof result.catch === 'function') {
-          return result.catch((error: any) => {
-            console.error(
-              `A fault occured in ${propertyKey}: \n|${(originalMethod as any).toString().replace(/\n/g, '\n| ')}`,
-              error,
-            );
-            if (!swallow) {
-              throw error;
-            }
-          });
-        }
-
-        return result;
-      } catch (error) {
-        if (!swallow) {
-          throw error;
-        }
-      }
+      return originalMethod.apply(this, args).catch((err: any) => {
+        console.error(`A fault occurred in ${propertyKey}:`, err);
+        throw err;
+      });
     };
-
     return descriptor;
   };
 }

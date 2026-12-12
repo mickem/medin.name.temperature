@@ -101,11 +101,7 @@ export class TempManager implements ITemperatureManager {
         }
       },
       onDeviceConfigUpdated: async (config: IDeviceConfig) => {
-        await this.zones.updateDevices(
-          config.zonesIgnored || [],
-          config.zonesNotMonitored || [],
-          config.devicesIgnored || [],
-        );
+        await this.zones.updateDevices(config.zonesIgnored, config.zonesNotMonitored, config.devicesIgnored);
       },
       onSettingsUpdated: async (settings: ISettings) => {
         this.zones.onUpdateSettings(settings);
@@ -120,7 +116,6 @@ export class TempManager implements ITemperatureManager {
     });
   }
 
-  @Catch()
   public getLogs(): ILogMessage[] {
     return getLogs();
   }

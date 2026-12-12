@@ -12,33 +12,18 @@ export interface IHomeyAppAPI {
 
 const delay = (time) => new Promise((res) => setTimeout(res, time));
 
-const isThermometer = (device: IDeviceType) => {
+const hasCapability = (device: IDeviceType, capability: string) => {
   if (device.capabilitiesObj) {
-    return 'measure_temperature' in device.capabilitiesObj;
+    return capability in device.capabilitiesObj;
   } else if (device.capabilities) {
-    return 'measure_temperature' in device.capabilities;
+    return device.capabilities.includes(capability);
   }
   error(`Failed to find capabilities list from ${device.name}`);
   return false;
 };
-const isHydrometer = (device: IDeviceType) => {
-  if (device.capabilitiesObj) {
-    return 'measure_humidity' in device.capabilitiesObj;
-  } else if (device.capabilities) {
-    return 'measure_humidity' in device.capabilities;
-  }
-  error(`Failed to find capabilities list from ${device.name}`);
-  return false;
-};
-const hasBattery = (device: IDeviceType) => {
-  if (device.capabilitiesObj) {
-    return 'measure_battery' in device.capabilitiesObj;
-  } else if (device.capabilities) {
-    return 'measure_battery' in device.capabilities;
-  }
-  error(`Failed to find capabilities list from ${device.name}`);
-  return false;
-};
+const isThermometer = (device: IDeviceType) => hasCapability(device, 'measure_temperature');
+const isHydrometer = (device: IDeviceType) => hasCapability(device, 'measure_humidity');
+const hasBattery = (device: IDeviceType) => hasCapability(device, 'measure_battery');
 
 const isOwnDevice = (device: IDeviceType) => {
   const id = device.driverId || '';
@@ -48,12 +33,10 @@ const isOwnDevice = (device: IDeviceType) => {
 export class DeviceManager {
   private api: IHomeyAppAPI;
   private zones: Zones;
-  private devicesNotReadyAtStart: string[];
 
   constructor(api: IHomeyAppAPI, zones: Zones) {
     this.api = api;
     this.zones = zones;
-    this.devicesNotReadyAtStart = [];
   }
 
   public async start() {
@@ -93,8 +76,8 @@ export class DeviceManager {
       } else {
         error(`Device not ready: ${device.id}`);
       }
-    } catch (error) {
-      console.error(`Failed to handle device.create: ${error}`);
+    } catch (err) {
+      error(`Failed to handle device.create: ${err}`);
     }
   }
   private async onDeviceUpdate(device: IDeviceType) {
@@ -106,21 +89,21 @@ export class DeviceManager {
       if (!d) {
         return;
       }
-      if (d && d.getZoneId() !== device.zone) {
+      if (d.getZoneId() !== device.zone) {
         await this.zones.moveDevice(d, d.getZoneId(), device.zone, this.getZoneName(device.zone));
       }
       if (d.name !== device.name) {
         d.setName(device.name);
       }
-    } catch (error) {
-      console.error(`Failed to handle device.update: ${error}`, error);
+    } catch (err) {
+      error(`Failed to handle device.update: ${err}`);
     }
   }
   private async onDeviceDelete(device: IDeviceType) {
     try {
       await this.zones.removeDeviceById(device.id);
-    } catch (error) {
-      console.error(`Failed to handle device.delete: ${error}`);
+    } catch (err) {
+      error(`Failed to handle device.delete: ${err}`);
     }
   }
 
@@ -133,8 +116,8 @@ export class DeviceManager {
   private async onZoneCreate(zone: IZoneType) {
     try {
       this.zones.addZone(zone.id, zone.name, zone.icon);
-    } catch (error) {
-      console.error(`Failed to handle zone.create: ${error}`);
+    } catch (err) {
+      error(`Failed to handle zone.create: ${err}`);
     }
   }
   private async onZoneUpdate(zone: IZoneType) {
@@ -150,8 +133,8 @@ export class DeviceManager {
   private async onZoneDelete(zone: IZoneType) {
     try {
       this.zones.removeZone(zone.id);
-    } catch (error) {
-      error(`Failed to handle delete of zone ${zone.id}: ${error}`);
+    } catch (err) {
+      error(`Failed to handle delete of zone ${zone.id}: ${err}`);
     }
   }
 
@@ -167,7 +150,7 @@ export class DeviceManager {
     for (const id in allDevices) {
       if (!isThermometer(allDevices[id]) && !isHydrometer(allDevices[id])) {
         if (!allDevices[id].ready) {
-          log(`Device not ready, skipping: ${allDevices[id]}`);
+          log(`Device not ready, skipping: ${allDevices[id].name}`);
         }
         continue;
       }
@@ -198,7 +181,6 @@ export class DeviceManager {
       return await this.waitForDevice(device, timeToWait - 1);
     } else {
       log(`Found Device, not ready: ${resultDevice.name}`);
-      this.devicesNotReadyAtStart.push(resultDevice.name);
       return false;
     }
   }

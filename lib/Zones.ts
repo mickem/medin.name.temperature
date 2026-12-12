@@ -105,7 +105,7 @@ export class Zones {
     return undefined;
   }
   public async moveDevice(thermometer: Thermometer, oldZoneId: string, newZoneId: string, zoneName: string) {
-    const newZone = this.addZone(newZoneId, zoneName || 'unknown', 'unknown');
+    const newZone = this.addZone(newZoneId, zoneName, 'unknown');
     const oldZone = this.addZone(oldZoneId, 'unknown', 'unknown');
     log(`Moving thermometer from ${oldZone.getName()} to ${newZone.getName()}`);
     await newZone.addThermometer(thermometer);

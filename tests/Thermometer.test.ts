@@ -42,3 +42,13 @@ test('update zone', () => {
   expect(z.getZoneId()).toEqual('4');
   expect(z.getZone()).toEqual('new name');
 });
+
+test('a reading of 0 is a real value, null is not', () => {
+  const zone = makeZone();
+  const device = makeDevice('a', 'a', 'z', 'z', '0');
+  device.capabilitiesObj.measure_humidity = { id: 'measure_humidity', value: null };
+  const t = new Thermometer(zone, device, false);
+  expect(t.temp).toEqual(0);
+  expect(t.hasTemp()).toBe(true);
+  expect(t.humidity).toBeUndefined();
+});

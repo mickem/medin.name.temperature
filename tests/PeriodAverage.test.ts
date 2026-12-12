@@ -236,3 +236,28 @@ describe('test PeriodAverage', () => {
     expect((avg3 as any).seconds).toEqual(120);
   });
 });
+
+describe('get_delayed', () => {
+  test('is undefined before any value', () => {
+    expect(new PeriodAverage().get_delayed()).toBeUndefined();
+  });
+  test('returns the last value right after a reset', async () => {
+    const avg = new PeriodAverage();
+    await avg.update('s', 10);
+    await avg.update('s', 12.345);
+    avg.reset();
+    expect(avg.get_delayed()).toEqual(12.35);
+  });
+});
+
+test('get_delayed averages over elapsed time', async () => {
+  const now = jest.spyOn(Date, 'now');
+  now.mockReturnValue(1000000);
+  const avg = new PeriodAverage();
+  await avg.update('s', 10);
+  now.mockReturnValue(1003000); // 3 seconds later
+  await avg.update('s', 20);
+  // (10 [first reading] + 10 * 2 [held for 2 s] + 20) / 3 seconds
+  expect(avg.get_delayed()).toEqual(16.67);
+  now.mockRestore();
+});

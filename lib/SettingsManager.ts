@@ -76,9 +76,6 @@ export class SettingsManager {
     this.store.set('state', state);
   }
 
-  public getSettings(): ISettings {
-    return this.settings;
-  }
   public setSettings(settings: ISettings) {
     this.store.set('settings', { ...this.settings, ...settings });
   }
@@ -133,19 +130,21 @@ export class SettingsManager {
     });
   }
 
-  private removeFromList(list, name, value) {
-    const i = list.indexOf(value);
-    if (i !== -1) {
-      list.splice(i, 1);
-      this.store.set(name, list);
+  // Always store a new array: listeners detect changes by reference.
+  private removeFromList(list: string[], name: string, value: string): string[] {
+    if (!list.includes(value)) {
+      return list;
     }
-    return list;
+    const updated = list.filter((v) => v !== value);
+    this.store.set(name, updated);
+    return updated;
   }
-  private addToList(list, name, value) {
-    if (list.indexOf(value) === -1) {
-      list.push(value);
-      this.store.set(name, list);
+  private addToList(list: string[], name: string, value: string): string[] {
+    if (list.includes(value)) {
+      return list;
     }
-    return list;
+    const updated = [...list, value];
+    this.store.set(name, updated);
+    return updated;
   }
 }

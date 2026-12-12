@@ -16,12 +16,12 @@ module.exports = {
     return getManager(homey)
       .getDevices()
       .map((device) => ({
-        battery: device.battery || '?',
-        humidity: device.humidity || '?',
+        battery: device.battery ?? '?',
+        humidity: device.humidity ?? '?',
         icon: device.icon,
         id: device.id,
         name: device.name,
-        temperature: device.temp || '?',
+        temperature: device.temp ?? '?',
         zone: device.getZoneId(),
         zoneName: device.getZone(),
       }))

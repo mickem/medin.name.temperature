@@ -146,10 +146,10 @@
     if (/p/i.test(text) && hour > 0 && hour < 12) {
       hour += 12;
     }
-    if (hour < 0 || hour >= 24) {
+    if (hour >= 24) {
       hour = 0;
     }
-    if (minute < 0 || minute > 59) {
+    if (minute > 59) {
       minute = 0;
     }
     return `${hour}:${minute < 10 ? '0' : ''}${minute}`;
@@ -354,7 +354,7 @@
       'error',
       (event) => {
         const img = event.target;
-        if (img && img.classList && img.classList.contains('zone-icon') && !img.src.endsWith('/default.svg')) {
+        if (img.classList.contains('zone-icon') && !img.src.endsWith('/default.svg')) {
           img.src = 'default.svg';
         }
       },

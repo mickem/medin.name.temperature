@@ -2,26 +2,10 @@ import { IDeviceType } from './interfaces/IDeviceType';
 import { debug } from './LogManager';
 import { Zone } from './Zone';
 
-const getTemp = (device: IDeviceType) => {
-  return device.capabilitiesObj &&
-    device.capabilitiesObj.measure_temperature &&
-    device.capabilitiesObj.measure_temperature.value
-    ? +device.capabilitiesObj.measure_temperature.value
-    : undefined;
-};
-const getHumidity = (device: IDeviceType) => {
-  return device.capabilitiesObj &&
-    device.capabilitiesObj.measure_humidity &&
-    device.capabilitiesObj.measure_humidity.value
-    ? +device.capabilitiesObj.measure_humidity.value
-    : undefined;
-};
-const getBatery = (device: IDeviceType) => {
-  return device.capabilitiesObj &&
-    device.capabilitiesObj.measure_battery &&
-    device.capabilitiesObj.measure_battery.value
-    ? +device.capabilitiesObj.measure_battery.value
-    : undefined;
+/** Reads a numeric capability value; 0 is a valid reading, null/undefined mean "no value". */
+const getValue = (device: IDeviceType, capability: string): number | undefined => {
+  const value = device.capabilitiesObj?.[capability]?.value;
+  return value === undefined || value === null ? undefined : +value;
 };
 
 export class Thermometer {
@@ -39,9 +23,9 @@ export class Thermometer {
     this.id = device.id;
     this.name = device.name;
     this.icon = device.iconObj ? device.iconObj.url : undefined;
-    this.temp = getTemp(device);
-    this.humidity = getHumidity(device);
-    this.battery = getBatery(device);
+    this.temp = getValue(device, 'measure_temperature');
+    this.humidity = getValue(device, 'measure_humidity');
+    this.battery = getValue(device, 'measure_battery');
     this.ignored = ignored;
   }
 
