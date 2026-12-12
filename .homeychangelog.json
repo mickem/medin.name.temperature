@@ -34,5 +34,8 @@
   },
   "1.0.0": {
     "en": "First release"
+  },
+  "2.0.0": {
+    "en": "Added support for modern Homey and improved QoL and fixed some bugs"
   }
 }
