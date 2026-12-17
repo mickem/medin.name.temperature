@@ -13,6 +13,22 @@ import { ITriggers } from './Triggers';
 import { Catch } from './utils';
 import { IZoneList, Zones } from './Zones';
 
+/**
+ * Older Homey firmware (e.g. v8 on Homey Pro 2016-2019) does not set homey.platform /
+ * homey.platformVersion, which homey-api needs to pick the right API client. Fill them in:
+ * Homey Pro (2023) and later (firmware 10+) use platform version 2, older Homeys version 1.
+ */
+export function withPlatformInfo(homey: any): any {
+  if (homey.platform && homey.platformVersion) {
+    return homey;
+  }
+  const major = parseInt(String(homey.version || '').split('.')[0], 10);
+  const info = Object.create(homey);
+  info.platform = homey.platform || 'local';
+  info.platformVersion = homey.platformVersion || (major >= 10 ? 2 : 1);
+  return info;
+}
+
 interface IZoneLisener {
   [key: string]: Array<() => void>;
 }
@@ -122,7 +138,7 @@ export class TempManager implements ITemperatureManager {
   @Catch()
   public async onInit() {
     log(`Booting temperature manager`);
-    this.api = await HomeyAPI.createAppAPI({ homey: this.homey as any });
+    this.api = await HomeyAPI.createAppAPI({ homey: withPlatformInfo(this.homey) });
     this.deviceManager = new DeviceManager(this.api, this.zones);
     await this.settingsManager.start();
 

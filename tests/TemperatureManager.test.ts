@@ -1,5 +1,5 @@
 import { HomeyAPI } from 'homey-api';
-import { TempManager } from '../lib/TemperatureManager';
+import { TempManager, withPlatformInfo } from '../lib/TemperatureManager';
 import { makeFakeAppApi, makeFakeHomey } from './helpers/FakeHomey';
 import { makeDeviceEx } from './helpers/TestHelpers';
 
@@ -24,6 +24,32 @@ async function makeStarted(stored: { [key: string]: any } = {}) {
 }
 
 const runAction = (homey, id: string, args: any) => homey.cards[id].handler(args);
+
+describe('withPlatformInfo', () => {
+  test('keeps a Homey that already reports its platform', () => {
+    const homey = { platform: 'local', platformVersion: 2, version: '12.0.0' };
+    expect(withPlatformInfo(homey)).toBe(homey);
+  });
+
+  test('fills in platform version 1 for old firmware (Homey Pro Early 2019, v8)', () => {
+    const homey = { version: '8.0.8', api: {}, cloud: {} };
+    const info = withPlatformInfo(homey);
+    expect(info.platform).toBe('local');
+    expect(info.platformVersion).toBe(1);
+    expect(info.version).toBe('8.0.8');
+    expect(info.api).toBe(homey.api);
+    expect(info.cloud).toBe(homey.cloud);
+  });
+
+  test('fills in platform version 2 for firmware 10 and later', () => {
+    expect(withPlatformInfo({ version: '10.1.0' }).platformVersion).toBe(2);
+    expect(withPlatformInfo({ platform: 'cloud', version: '12.0.0' }).platform).toBe('cloud');
+  });
+
+  test('falls back to version 1 when the firmware version is unknown', () => {
+    expect(withPlatformInfo({}).platformVersion).toBe(1);
+  });
+});
 
 describe('TempManager', () => {
   test('boots: scans zones and devices and registers all flow cards', async () => {

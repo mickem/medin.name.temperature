@@ -1,6 +1,6 @@
 {
   "name": "name.medin.temperatures",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "A temperature manager for Homey",
   "main": "app.js",
   "scripts": {
