@@ -1,0 +1,211 @@
+.loading {
+  padding: 1em;
+}
+
+.tabs {
+  display: flex;
+  border-bottom: 1px solid #ddd;
+  margin-bottom: 1em;
+}
+.tab {
+  /* Not a <button>: Homey's stylesheet restyles buttons and hid the selected tab. */
+  flex: 1;
+  display: block;
+  text-align: center;
+  padding: 0.6em;
+  color: inherit;
+  opacity: 0.6;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  user-select: none;
+}
+.tab.active {
+  opacity: 1;
+  font-weight: bold;
+  color: #00c139;
+  border-bottom-color: #00c139;
+}
+
+.hints {
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 0.75em;
+  margin-bottom: 1em;
+}
+.hints h3 {
+  margin-top: 0;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.item {
+  border-bottom: 1px solid #eee;
+  padding: 0.75em 0;
+}
+.row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5em;
+  margin: 0.2em 0;
+}
+/* Names take the free space and wrap if needed; values never wrap. */
+.row > .name,
+.row > span {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.row > small {
+  flex: none;
+  white-space: nowrap;
+}
+.details {
+  margin-top: 0.5em;
+  padding-left: 0.5em;
+}
+.clickable,
+.item a {
+  cursor: pointer;
+}
+.item a {
+  font-style: italic;
+  text-decoration: underline;
+}
+
+.icon {
+  max-width: 20px;
+  max-height: 20px;
+  margin-right: 0.4em;
+  vertical-align: middle;
+}
+.icon-large {
+  max-width: 30px;
+  max-height: 30px;
+}
+.tiny-icon {
+  max-width: 10px;
+  max-height: 10px;
+}
+
+.toggle-group {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.3em;
+  margin-top: 0.3em;
+}
+.toggle {
+  display: inline-block;
+  border: 1px solid #999;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  opacity: 0.7;
+  padding: 0.3em 0.7em;
+  font-size: 0.9em;
+  line-height: 1.4;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+}
+.toggle.active {
+  background: #00c139;
+  border-color: #00c139;
+  color: #fff;
+  opacity: 1;
+  font-weight: bold;
+}
+
+.device {
+  display: flex;
+  gap: 0.75em;
+}
+.device-icon {
+  position: relative;
+  width: 45px;
+  flex: none;
+}
+.device-body {
+  flex: 1;
+}
+
+.logs {
+  margin-top: 0.5em;
+  max-height: 300px;
+  overflow: auto;
+  font-size: 0.8em;
+  border: 1px solid #ddd;
+  padding: 0.5em;
+}
+.logs p {
+  margin: 0.2em 0;
+}
+.log-error {
+  color: #c00;
+}
+
+.credits {
+  margin-top: 2em;
+  font-size: 0.8em;
+  color: #888;
+}
+
+/* Battery indicator */
+.battery {
+  position: absolute;
+  top: 34px;
+  left: 4px;
+  width: 23px;
+  height: 13px;
+  line-height: 13px;
+  font-size: 7px;
+  color: #fff;
+  text-align: center;
+  transform: scale(1.5);
+  transform-origin: left top;
+}
+.battery,
+.battery:after {
+  border: 1px solid white;
+  border-radius: 2.5px;
+  box-sizing: border-box;
+}
+.battery:after {
+  content: '';
+  display: block;
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 100%;
+  width: 3px;
+  border-left: 0;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+.battery.charge-100,
+.battery.charge-100:after {
+  background: #00c900;
+}
+.battery.charge-80,
+.battery.charge-80:after {
+  background: #51c900;
+}
+.battery.charge-60,
+.battery.charge-60:after {
+  background: #a1c900;
+}
+.battery.charge-40,
+.battery.charge-40:after {
+  background: #c9a100;
+}
+.battery.charge-20,
+.battery.charge-20:after {
+  background: #c95100;
+}
+.battery.charge-0,
+.battery.charge-0:after {
+  background: #ca0000;
+}

@@ -1,0 +1,84 @@
+{
+  "id": "MaxTemperatureChanged",
+  "title": {
+    "en": "The maximum temperature for a zone changed",
+    "da": "Den maksimale temperatur for en zone ændret",
+    "de": "Die maximale Temperatur für eine Zone wurde geändert",
+    "es": "La temperatura máxima para una zona cambió",
+    "fr": "La température maximale d'une zone a changé",
+    "it": "La temperatura massima per una zona è cambiata",
+    "nl": "De maximale temperatuur voor een zone is gewijzigd",
+    "no": "Den maksimale termiske temperaturen i en sone har endret seg",
+    "sv": "Max termperaturen i en zon har ändrat"
+  },
+  "tokens": [
+    {
+      "example": {
+        "en": "Kitchen",
+        "da": "Køkken",
+        "de": "Küche",
+        "es": "Cocina",
+        "fr": "Cuisine",
+        "it": "Cucina",
+        "nl": "Keuken",
+        "no": "kjøkken",
+        "sv": "Köket"
+      },
+      "name": "zone",
+      "title": {
+        "en": "Zone",
+        "da": "Zone",
+        "de": "Zone",
+        "es": "zona",
+        "fr": "zone",
+        "it": "zona",
+        "nl": "zone",
+        "no": "sonen",
+        "sv": "Zon"
+      },
+      "type": "string"
+    },
+    {
+      "example": {
+        "en": "Wall thermometer",
+        "da": "Vægtermometer",
+        "de": "Wandthermometer",
+        "es": "Termómetro de pared",
+        "fr": "Thermomètre mural",
+        "it": "Termometro da parete",
+        "nl": "Wandthermometer",
+        "no": "Wall termometer",
+        "sv": "Vägg termometer"
+      },
+      "name": "sensor",
+      "title": {
+        "en": "Thermometer",
+        "da": "Temperatur",
+        "de": "Thermometer",
+        "es": "Termómetro",
+        "fr": "Thermomètre",
+        "it": "Termometro",
+        "nl": "Thermometer",
+        "no": "termometer",
+        "sv": "Termometer"
+      },
+      "type": "string"
+    },
+    {
+      "example": 14.5,
+      "name": "temperature",
+      "title": {
+        "en": "maximum temperature",
+        "da": "maksimal temperatur",
+        "de": "maximale Temperatur",
+        "es": "temperatura máxima",
+        "fr": "Température maximale",
+        "it": "temperatura massima",
+        "nl": "maximale temperatuur",
+        "no": "maks term temperatur",
+        "sv": "max temperatur"
+      },
+      "type": "number"
+    }
+  ]
+}

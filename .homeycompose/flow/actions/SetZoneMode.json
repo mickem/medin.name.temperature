@@ -1,0 +1,80 @@
+{
+  "args": [
+    {
+      "name": "zone",
+      "title": {
+        "en": "zone",
+        "de": "Zone",
+        "es": "zona",
+        "fr": "zone",
+        "it": "zona",
+        "nl": "zone",
+        "no": "sonen",
+        "sv": "zon"
+      },
+      "type": "text",
+      "placeholder": {
+        "de": "Küche",
+        "es": "Cocina",
+        "fr": "Cuisine",
+        "it": "Cucina",
+        "nl": "Keuken",
+        "no": "Kjøkken",
+        "sv": "Köket",
+        "da": "Køkken",
+        "en": "Kitchen"
+      }
+    },
+    {
+      "name": "mode",
+      "title": {
+        "en": "mode",
+        "da": "mode",
+        "de": "Modus",
+        "es": "modo",
+        "fr": "mode",
+        "it": "modalità",
+        "nl": "mode",
+        "no": "stilling",
+        "sv": "läge"
+      },
+      "type": "dropdown",
+      "values": [
+        {
+          "id": "disabled",
+          "label": {
+            "en": "Disabled"
+          }
+        },
+        {
+          "id": "enabled",
+          "label": {
+            "en": "Enabled"
+          }
+        },
+        {
+          "id": "monitored",
+          "label": {
+            "en": "Monitored"
+          }
+        }
+      ]
+    }
+  ],
+  "id": "SetZoneMode",
+  "title": {
+    "en": "Set the mode for a given zone",
+    "da": "Indstil tilstanden for en given zone",
+    "de": "Stellen Sie den Modus für eine bestimmte Zone ein",
+    "es": "Establecer el modo para una zona determinada",
+    "fr": "Définir le mode pour une zone donnée",
+    "it": "Imposta la modalità per una determinata zona",
+    "nl": "Stel de modus in voor een bepaalde zone",
+    "no": "angi plassering for spesifisert sone",
+    "sv": "set läge för angiven zon"
+  },
+  "titleFormatted": {
+    "en": "Set the mode of zone [[zone]] to [[mode]]",
+    "sv": "Sätt läget för zon [[zone]] till [[mode]]"
+  }
+}

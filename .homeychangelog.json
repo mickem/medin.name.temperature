@@ -34,5 +34,11 @@
   },
   "1.0.0": {
     "en": "First release"
+  },
+  "2.0.0": {
+    "en": "Added support for modern Homey and improved QoL and fixed some bugs"
+  },
+  "2.0.1": {
+    "en": "Fixed a crash on start on older Homeys (Homey Pro 2016-2019)"
   }
 }

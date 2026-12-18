@@ -1,0 +1,58 @@
+{
+  "id": "TemperatureChanged",
+  "title": {
+    "en": "The temperature changed",
+    "da": "En temperatur ændrede sig",
+    "de": "Eine Temperatur änderte sich",
+    "es": "Una temperatura cambiada",
+    "fr": "Une température a changé",
+    "it": "Una temperatura è cambiata",
+    "nl": "De temperatuur is veranderd",
+    "no": "En temperatur har endret seg",
+    "sv": "En temperatur har ändrats"
+  },
+  "tokens": [
+    {
+      "example": {
+        "en": "Kitchen",
+        "da": "Køkken",
+        "de": "Küche",
+        "es": "Cocina",
+        "fr": "Cuisine",
+        "it": "Cucina",
+        "nl": "Keuken",
+        "no": "kjøkkenet",
+        "sv": "Köket"
+      },
+      "name": "zone",
+      "title": {
+        "en": "Zone",
+        "da": "Zone",
+        "de": "Zone",
+        "es": "zona",
+        "fr": "zone",
+        "it": "zona",
+        "nl": "zone",
+        "no": "sonen",
+        "sv": "Zon"
+      },
+      "type": "string"
+    },
+    {
+      "example": 14.5,
+      "name": "temperature",
+      "title": {
+        "en": "average temperature",
+        "da": "gennemsnitstemperatur",
+        "de": "Durchschnittstemperatur",
+        "es": "temperatura media",
+        "fr": "température moyenne",
+        "it": "temperatura media",
+        "nl": "Gemiddelde temperatuur",
+        "no": "gjennomsnitts temperaturen",
+        "sv": "snitt temperatur"
+      },
+      "type": "number"
+    }
+  ]
+}
