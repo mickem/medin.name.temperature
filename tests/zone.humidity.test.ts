@@ -62,6 +62,20 @@ describe('humidity', () => {
     expect(triggers.TooDry).toBeCalledWith({ humidity: 20, zone: 'Bathroom' });
   });
 
+  test('a sensor that loses its reading is dropped instead of reporting null', async () => {
+    const a = await zone.addDevice(makeHygrometer('a', 40));
+    await zone.addDevice(makeHygrometer('b', 60));
+    triggers.MinHumidityChanged.mockClear();
+    await a.update_humidity(null);
+    expect(a.hasHumidity()).toBe(false);
+    expect(zone.currentHumidity.min).toEqual(60);
+    expect(triggers.MinHumidityChanged).toBeCalledTimes(1);
+    expect(triggers.MinHumidityChanged).toBeCalledWith({ humidity: 60, sensor: 'sensor b', zone: 'Bathroom' });
+    await a.update_humidity('abc' as any);
+    a.update_battery('' as any);
+    expect([a.humidity, a.battery]).toEqual([undefined, undefined]);
+  });
+
   test('alerts are not sent for zones that are not monitored', async () => {
     zone.setNotMonitored(true);
     const t = await zone.addDevice(makeHygrometer('a', 40));

@@ -3,10 +3,15 @@ import { debug } from './LogManager';
 import { Zone } from './Zone';
 
 /** Reads a numeric capability value; 0 is a valid reading, null/undefined mean "no value". */
-const getValue = (device: IDeviceType, capability: string): number | undefined => {
-  const value = device.capabilitiesObj?.[capability]?.value;
-  return value === undefined || value === null ? undefined : +value;
+const toNumber = (value: unknown): number | undefined => {
+  if (value === undefined || value === null || value === '') {
+    return undefined;
+  }
+  const n = +value;
+  return Number.isFinite(n) ? n : undefined;
 };
+const getValue = (device: IDeviceType, capability: string): number | undefined =>
+  toNumber(device.capabilitiesObj?.[capability]?.value);
 
 export class Thermometer {
   public id: string;
@@ -45,7 +50,9 @@ export class Thermometer {
     this.zone = zone;
   }
 
-  public async update_temperature(temp: number): Promise<boolean> {
+  /** Devices report null when a reading becomes unavailable; that means "no value", not a reading. */
+  public async update_temperature(value: number | null | undefined): Promise<boolean> {
+    const temp = toNumber(value);
     if (this.temp === temp) {
       return false;
     }
@@ -53,7 +60,8 @@ export class Thermometer {
     await this.zone.onDeviceUpdated(this);
     return true;
   }
-  public async update_humidity(humidity: number): Promise<boolean> {
+  public async update_humidity(value: number | null | undefined): Promise<boolean> {
+    const humidity = toNumber(value);
     if (this.humidity === humidity) {
       return false;
     }
@@ -61,8 +69,8 @@ export class Thermometer {
     await this.zone.onDeviceUpdated(this);
     return true;
   }
-  public update_battery(level: number) {
-    this.battery = level;
+  public update_battery(level: number | null | undefined) {
+    this.battery = toNumber(level);
   }
 
   public setIgnored(ignored: boolean): boolean {
